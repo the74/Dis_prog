@@ -1,6 +1,4 @@
-// Метод Гомори (целочисленное линейное программирование) — SDL3 + SDL3_ttf. Windows / Linux / macOS / Android.
-// Задача: F = C*x -> max,  A*x = B,  x >= 0, x — целые. Начальный базис — единичные столбцы в A.
-// Файл в кодировке UTF-8 (в CMake для MSVC флаг /utf-8 уже включён).
+
 
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_main.h>
