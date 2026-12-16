@@ -1,5 +1,4 @@
 
-
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_main.h>
 #include <SDL3_ttf/SDL_ttf.h>
@@ -583,7 +582,7 @@ static void drawOut(const OutPanel& o, bool focused) {
 
 // ---- кнопки
 struct Button { string label; int id; SDL_FRect r{}; };
-enum { B_SOLVE, B_EX17, B_EX18, B_CLEAR, B_COPY, B_ZOOM_OUT, B_ZOOM_IN };
+enum { B_SOLVE, B_EX17, B_EX18, B_CLEAR, B_ZOOM_OUT, B_ZOOM_IN };
 
 static void setExample(Field& c, Field& a, Field& b, int k) {
     if (k == 17) { c.text = "5 8 2 0 0"; a.text = "9 -3 1 0 0\n3 1 0 1 0\n-9 3 0 0 1"; b.text = "11 11 11"; }
@@ -682,7 +681,7 @@ int main(int argc, char** argv) {
         "x ≥ 0, x — целые.\n"
         "В A нужен единичный базис\n");
     vector<Button> btns{ { "Решить", B_SOLVE },{ "Пример 9.17", B_EX17 },{ "Пример 9.18", B_EX18 },
-                        { "Очистить", B_CLEAR },{ "Копировать", B_COPY },{ "A-", B_ZOOM_OUT },{ "A+", B_ZOOM_IN } };
+                        { "Очистить", B_CLEAR },{ "A-", B_ZOOM_OUT },{ "A+", B_ZOOM_IN } };
     string lastResult;
     bool textActive = false;
     bool dragOut = false;
@@ -801,7 +800,7 @@ int main(int argc, char** argv) {
                         case B_CLEAR:
                             for (Field* f : flds) { f->text.clear(); f->cur = 0; f->firstLine = f->firstCol = 0; }
                             break;
-                        case B_COPY: SDL_SetClipboardText(lastResult.c_str()); break;
+                        
                         case B_ZOOM_OUT: zoom = max(0.5f, zoom / 1.15f); break;
                         case B_ZOOM_IN:  zoom = min(3.0f, zoom * 1.15f); break;
                         }
